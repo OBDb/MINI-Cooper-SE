@@ -18,6 +18,252 @@
     {"id": "COOPSE_HVBAT_SOC_MAX", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 100, "div": 10, "unit": "percent" }, "name": "HV battery charge (maximum)"},
     {"id": "COOPSE_HVBAT_SOC_MIN", "path": "Battery", "fmt": {"bix": 32, "len": 16, "max": 100, "div": 10, "unit": "percent" }, "name": "HV battery charge (minimum)"}
   ]},
+{ "hdr": "6F1", "rax": "607", "eax": "07", "fcm1": true, "dbg": true, "cmd": {"22": "DDC0"}, "freq": 30,
+  "signals": [
+    {"id": "COOPSE_HVBAT_CT_MIN", "path": "Battery", "fmt": {           "len": 16, "max": 327.67, "min": -327.67, "div": 100, "sign": true, "unit": "celsius" }, "name": "HV battery cell temperature, minimum"},
+    {"id": "COOPSE_HVBAT_CT_MAX", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 327.67, "min": -327.67, "div": 100, "sign": true, "unit": "celsius" }, "name": "HV battery cell temperature, maximum"}
+  ]},
+{ "hdr": "6F1", "rax": "607", "eax": "07", "fcm1": true, "dbg": true, "cmd": {"22": "DF71"}, "freq": 86400,
+  "signals": [
+    {"id": "COOPSE_HVBAT_C_CNT",     "path": "Battery", "fmt": {           "len": 16, "max": 65535, "unit": "scalar" }, "name": "Number of cells"},
+    {"id": "COOPSE_HVBAT_C_CNT_MOD", "path": "Battery", "fmt": {"bix": 16, "len": 8,  "max": 255,   "unit": "scalar" }, "name": "Number of cells per module"},
+    {"id": "COOPSE_HVBAT_MOD_CNT",   "path": "Battery", "fmt": {"bix": 24, "len": 8,  "max": 255,   "unit": "scalar" }, "name": "Number of modules"},
+    {"id": "COOPSE_HVBAT_MOD_T_CNT", "path": "Battery", "fmt": {"bix": 32, "len": 8,  "max": 255,   "unit": "scalar" }, "name": "Number of temperature sensors per module"}
+  ]},
+{ "hdr": "6F1", "rax": "607", "eax": "07", "fcm1": true, "dbg": true, "cmd": {"22": "DFA0"}, "freq": 1,
+  "signals": [
+    {"id": "COOPSE_HVBAT_C_CAP_MIN",        "path": "Battery", "fmt": {            "len": 16, "max": 655.35,                 "div": 100,                                    "unit": "ampereHours" }, "name": "Cell capacity, minimum"},
+    {"id": "COOPSE_HVBAT_C_CAP_MAX",        "path": "Battery", "fmt": {"bix": 16,  "len": 16, "max": 655.35,                 "div": 100,                                    "unit": "ampereHours" }, "name": "Cell capacity, maximum"},
+    {"id": "COOPSE_HVBAT_C_CAP_AVG",        "path": "Battery", "fmt": {"bix": 32,  "len": 16, "max": 655.35,                 "div": 100,                                    "unit": "ampereHours" }, "name": "Cell capacity, average"},
+    {"id": "COOPSE_HVBAT_C_V_MIN",          "path": "Battery", "fmt": {"bix": 48,  "len": 16, "max": 6.5535,                 "div": 10000,               "nullmax": 6.5535, "unit": "volts"       }, "name": "Cell voltage, minimum"},
+    {"id": "COOPSE_HVBAT_C_V_MAX",          "path": "Battery", "fmt": {"bix": 64,  "len": 16, "max": 6.5535,                 "div": 10000,               "nullmax": 6.5535, "unit": "volts"       }, "name": "Cell voltage, maximum"},
+    {"id": "COOPSE_HVBAT_C_V_AVG",          "path": "Battery", "fmt": {"bix": 80,  "len": 16, "max": 6.5535,                 "div": 10000,               "nullmax": 6.5535, "unit": "volts"       }, "name": "Cell voltage, average"},
+    {"id": "COOPSE_HVBAT_C_TEMP_MIN",       "path": "Battery", "fmt": {"bix": 96,  "len": 16, "max": 327.67, "min": -327.68, "div": 100,   "sign": true, "nullmax": 327.67, "unit": "celsius"     }, "name": "Cell temperature, minimum"},
+    {"id": "COOPSE_HVBAT_C_TEMP_MAX",       "path": "Battery", "fmt": {"bix": 112, "len": 16, "max": 327.67, "min": -327.68, "div": 100,   "sign": true, "nullmax": 327.67, "unit": "celsius"     }, "name": "Cell temperature, maximum"},
+    {"id": "COOPSE_HVBAT_C_TEMP_AVG",       "path": "Battery", "fmt": {"bix": 128, "len": 16, "max": 327.67, "min": -327.68, "div": 100,   "sign": true, "nullmax": 327.67, "unit": "celsius"     }, "name": "Cell temperature, average"},
+    {"id": "COOPSE_HVBAT_C_RES_FACTOR_MIN", "path": "Battery", "fmt": {"bix": 144, "len": 16, "max": 6.5535,                 "div": 10000,               "nullmax": 6.5535, "unit": "scalar"      }, "name": "Cell resistance factor, minimum"},
+    {"id": "COOPSE_HVBAT_C_RES_FACTOR_MAX", "path": "Battery", "fmt": {"bix": 160, "len": 16, "max": 6.5535,                 "div": 10000,               "nullmax": 6.5535, "unit": "scalar"      }, "name": "Cell resistance factor, maximum"},
+    {"id": "COOPSE_HVBAT_C_RES_FACTOR_AVG", "path": "Battery", "fmt": {"bix": 176, "len": 16, "max": 6.5535,                 "div": 10000,                                  "unit": "scalar"      }, "name": "Cell resistance factor, average"},
+    {"id": "COOPSE_HVBAT_C_SOC_MIN",        "path": "Battery", "fmt": {"bix": 192, "len": 16, "max": 655.35,                 "div": 100,                 "nullmax": 655.35, "unit": "percent"     }, "name": "Cell state of charge, minimum"},
+    {"id": "COOPSE_HVBAT_C_SOC_MAX",        "path": "Battery", "fmt": {"bix": 208, "len": 16, "max": 655.35,                 "div": 100,                 "nullmax": 655.35, "unit": "percent"     }, "name": "Cell state of charge, maximum"},
+    {"id": "COOPSE_HVBAT_C_SOC_AVG",        "path": "Battery", "fmt": {"bix": 224, "len": 16, "max": 655.35,                 "div": 100,                 "nullmax": 655.35, "unit": "percent"     }, "name": "Cell state of charge, average"},
+    {"id": "COOPSE_HVBAT_C_OCV_MIN",        "path": "Battery", "fmt": {"bix": 240, "len": 16, "max": 6.5535,                 "div": 10000,               "nullmax": 6.5535, "unit": "volts"       }, "name": "Cell OCV, minimum"},
+    {"id": "COOPSE_HVBAT_C_OCV_MAX",        "path": "Battery", "fmt": {"bix": 256, "len": 16, "max": 6.5535,                 "div": 10000,               "nullmax": 6.5535, "unit": "volts"       }, "name": "Cell OCV, maximum"},
+    {"id": "COOPSE_HVBAT_C_OCV_AVG",        "path": "Battery", "fmt": {"bix": 272, "len": 16, "max": 6.5535,                 "div": 10000,               "nullmax": 6.5535, "unit": "volts"       }, "name": "Cell OCV, average"},
+    {"id": "COOPSE_HVBAT_IMPEDANCE_ALPHA",  "path": "Battery", "fmt": {"bix": 288, "len": 16, "max": 6.5535,                 "div": 10000,               "nullmax": 6.5535, "unit": "scalar"      }, "name": "Aging factor"}
+  ]},
+{ "hdr": "6F1", "rax": "607", "eax": "07", "fcm1": true, "dbg": true, "cmd": {"22": "E54D"}, "freq": 5,
+  "signals": [
+    {"id": "COOPSE_BAT_V", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "volts" }, "name": "Battery voltage"}
+  ]},
+{ "hdr": "6F1", "rax": "607", "eax": "07", "fcm1": true, "dbg": true, "cmd": {"22": "E561"}, "freq": 1,
+  "signals": [
+    {"id": "COOPSE_HVBAT_CURRENT", "path": "Battery", "fmt": { "len": 32, "max": 1000, "min": -1000, "mul": -1, "div": 100, "sign": true, "unit": "amps" }, "name": "High voltage battery current"}
+  ]},
+{ "hdr": "6F1", "rax": "60D", "eax": "0D", "fcm1": true, "dbg": true, "cmd": {"22": "D240"}, "freq": 0.25,
+  "signals": [
+    {"id": "COOPSE_VSS_INSTR", "path": "Movement", "fmt": { "len": 16, "max": 1000, "unit": "kilometersPerHour" }, "name": "Vehicle speed, instrument cluster", "description": "Instrument cluster vehicle speed. Layout and readings from the Countryman."}
+  ]},
+{ "hdr": "6F1", "rax": "612", "eax": "12", "fcm1": true, "dbg": true, "cmd": {"22": "402B"}, "freq": 10,
+  "signals": [
+    {"id": "COOPSE_12V_T", "path": "Electrical", "fmt": {           "len": 16, "max": 3276.7,  "min": -3276.8, "div": 10,                "sign": true,                     "unit": "celsius" }, "name": "12V battery temperature"},
+    {"id": "COOPSE_12V_V", "path": "Electrical", "fmt": {"bix": 16, "len": 16, "max": 22.3837, "min": 6,       "div": 4000, "add": 6,                  "nullmax": 22.3837, "unit": "volts"   }, "name": "12V battery voltage"},
+    {"id": "COOPSE_12V_A", "path": "Electrical", "fmt": {"bix": 32, "len": 16, "max": 5042.8,  "min": -200,    "div": 12.5, "add": -200,               "nullmax": 5042.8,  "unit": "amps"    }, "name": "12V battery current"}
+  ]},
+{ "hdr": "6F1", "rax": "612", "eax": "12", "fcm1": true, "dbg": true, "cmd": {"22": "40A9"}, "freq": 1,
+  "signals": [
+    {"id": "COOPSE_BAT_CAP",          "path": "Battery", "fmt": {           "len": 8, "max": 255, "unit": "ampereHours" }, "name": "Battery capacity"},
+    {"id": "COOPSE_ORIGINAL_BAT_CAP", "path": "Battery", "fmt": {"bix": 16, "len": 8, "max": 255, "unit": "ampereHours" }, "name": "Original battery capacity"}
+  ]},
+{ "hdr": "6F1", "rax": "612", "eax": "12", "fcm1": true, "dbg": true, "cmd": {"22": "40AD"}, "freq": 1,
+  "signals": [
+    {"id": "COOPSE_BAT_ST_CHG_CURRENT",     "path": "Battery", "fmt": {            "len": 8,  "max": 255,   "unit": "percent" }, "name": "Battery state of charge current"},
+    {"id": "COOPSE_BAT_ST_CHG_LAST_1",      "path": "Battery", "fmt": {"bix": 16,  "len": 8,  "max": 255,   "unit": "percent" }, "name": "Battery state of charge last-1"},
+    {"id": "COOPSE_BAT_ST_CHG_LAST_2",      "path": "Battery", "fmt": {"bix": 32,  "len": 8,  "max": 255,   "unit": "percent" }, "name": "Battery state of charge last-2"},
+    {"id": "COOPSE_BAT_ST_CHG_LAST_3",      "path": "Battery", "fmt": {"bix": 48,  "len": 8,  "max": 255,   "unit": "percent" }, "name": "Battery state of charge last-3"},
+    {"id": "COOPSE_BAT_ST_CHG_LAST_4",      "path": "Battery", "fmt": {"bix": 64,  "len": 8,  "max": 255,   "unit": "percent" }, "name": "Battery state of charge last-4"},
+    {"id": "COOPSE_BAT_ST_CHG_LAST_5",      "path": "Battery", "fmt": {"bix": 80,  "len": 8,  "max": 255,   "unit": "percent" }, "name": "Battery state of charge last-5"},
+    {"id": "COOPSE_BAT_TIME_ST_CHG_0_40",   "path": "Battery", "fmt": {"bix": 96,  "len": 16, "max": 65535, "unit": "percent" }, "name": "Battery time in state of charge 0-40%"},
+    {"id": "COOPSE_BAT_TIME_ST_CHG_40_60",  "path": "Battery", "fmt": {"bix": 112, "len": 16, "max": 65535, "unit": "percent" }, "name": "Battery time in state of charge 40-60%"},
+    {"id": "COOPSE_BAT_TIME_ST_CHG_60_70",  "path": "Battery", "fmt": {"bix": 128, "len": 16, "max": 65535, "unit": "percent" }, "name": "Battery time in state of charge 60-70%"},
+    {"id": "COOPSE_BAT_TIME_ST_CHG_70_80",  "path": "Battery", "fmt": {"bix": 144, "len": 16, "max": 65535, "unit": "percent" }, "name": "Battery time in state of charge 70-80%"},
+    {"id": "COOPSE_BAT_TIME_ST_CHG_80_90",  "path": "Battery", "fmt": {"bix": 160, "len": 16, "max": 65535, "unit": "scalar"  }, "name": "Battery time in state of charge 80-90%"},
+    {"id": "COOPSE_BAT_TIME_ST_CHG_90_100", "path": "Battery", "fmt": {"bix": 176, "len": 16, "max": 65535, "unit": "scalar"  }, "name": "Battery time in state of charge 90-100%"},
+    {"id": "COOPSE_BAT_TIME_INVALID_ST",    "path": "Battery", "fmt": {"bix": 192, "len": 16, "max": 65535, "unit": "percent" }, "name": "Battery time in invalid state of charge"}
+  ]},
+{ "hdr": "6F1", "rax": "612", "eax": "12", "fcm1": true, "dbg": true, "cmd": {"22": "4AB1"}, "freq": 0.25,
+  "signals": [
+    {"id": "COOPSE_VSS2", "path": "Movement", "fmt": { "len": 16, "max": 255, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "description": "High resolution vehicle speed. Layout and readings from the Countryman."}
+  ]},
+{ "hdr": "6F1", "rax": "612", "eax": "12", "fcm1": true, "dbg": true, "cmd": {"22": "558E"}, "freq": 60,
+  "signals": [
+    {"id": "COOPSE_ODO_DME", "path": "Trips", "fmt": { "len": 32, "max": 4294967295, "unit": "kilometers" }, "name": "Odometer, engine computer"}
+  ]},
+{ "hdr": "6F1", "rax": "612", "eax": "12", "fcm1": true, "dbg": true, "cmd": {"22": "558F"}, "freq": 60,
+  "signals": [
+    {"id": "COOPSE_ENG_HOURS", "path": "Trips", "fmt": { "len": 32, "max": 2147483647, "div": 2, "unit": "hours" }, "name": "Engine operating hours"}
+  ]},
+{ "hdr": "6F1", "rax": "612", "eax": "12", "fcm1": true, "dbg": true, "cmd": {"22": "586A"}, "freq": 5,
+  "signals": [
+    {"id": "COOPSE_BATTERY_V", "path": "Battery", "fmt": { "len": 16, "max": 30, "div": 50, "sign": true, "unit": "volts" }, "name": "Battery voltage"}
+  ]},
+{ "hdr": "6F1", "rax": "612", "eax": "12", "fcm1": true, "dbg": true, "cmd": {"22": "586F"}, "freq": 30,
+  "signals": [
+    {"id": "COOPSE_EOP", "path": "Movement", "fmt": { "len": 16, "max": 65.535, "div": 1000, "unit": "bars" }, "name": "Engine oil pressure"}
+  ]},
+{ "hdr": "6F1", "rax": "614", "eax": "14", "fcm1": true, "dbg": true, "cmd": {"22": "DEF1"}, "freq": 5,
+  "signals": [
+    {"id": "COOPSE_CHG_FLAP_CLOSED", "path": "Doors", "fmt": { "len": 16, "max": 1, "unit": "yesno" }, "name": "Charge flap closed"}
+  ]},
+{ "hdr": "6F1", "rax": "614", "eax": "14", "fcm1": true, "dbg": true, "cmd": {"22": "DEF2"}, "freq": 5,
+  "signals": [
+    {"id": "COOPSE_CHG_READY", "path": "Battery", "fmt": { "len": 8, "max": 1, "unit": "yesno" }, "name": "Charging interface ready"}
+  ]},
+{ "hdr": "6F1", "rax": "614", "eax": "14", "fcm1": true, "dbg": true, "cmd": {"22": "DEF3"}, "freq": 5,
+  "signals": [
+    {"id": "COOPSE_CHG_LED", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Charge port light state"}
+  ]},
+{ "hdr": "6F1", "rax": "614", "eax": "14", "fcm1": true, "dbg": true, "cmd": {"22": "DEF8"}, "freq": 5,
+  "signals": [
+    {"id": "COOPSE_DC_CONTACTOR", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "DC charge contactor state"}
+  ]},
+{ "hdr": "6F1", "rax": "618", "eax": "18", "fcm1": true, "dbg": true, "cmd": {"22": "DA22"}, "freq": 1,
+  "signals": [
+    {"id": "COOPSE_TQ_CNVRT_LOCKUP", "path": "Transmission", "name": "Torque converter lockup", "fmt": {"bix": 8, "len": 8, "map": {
+          "0": { "description": "Open",               "value": "OPEN" },
+          "1": { "description": "Controlled low",     "value": "CONTROL_LOW" },
+          "2": { "description": "Controlled high",    "value": "CONTROL_HIGH" },
+          "3": { "description": "Closed low",         "value": "CLOSED_LOW" },
+          "4": { "description": "Closed high",        "value": "CLOSED_HIGH" },
+          "8": { "description": "Transition to open", "value": "TRANSITION_OPEN" }
+        }}
+    }
+  ]},
+{ "hdr": "6F1", "rax": "618", "eax": "18", "fcm1": true, "dbg": true, "cmd": {"22": "DA23"}, "freq": 15,
+  "signals": [
+    {"id": "COOPSE_ODO_LOWRES", "path": "Trips", "fmt": { "len": 32, "max": 1000000, "mul": 8, "unit": "kilometers" }, "name": "Odometer, low resolution"}
+  ]},
+{ "hdr": "6F1", "rax": "618", "eax": "18", "fcm1": true, "dbg": true, "cmd": {"22": "DA28"}, "freq": 1,
+  "signals": [
+    {"id": "COOPSE_BRAKE_SWITCH", "path": "Control", "fmt": {"bix": 8, "len": 8, "max": 1, "unit": "scalar" }, "name": "Brake switch"}
+  ]},
+{ "hdr": "6F1", "rax": "618", "eax": "18", "fcm1": true, "dbg": true, "cmd": {"22": "DA2A"}, "freq": 1,
+  "signals": [
+    {"id": "COOPSE_TQ_CNVRT_RPM",    "path": "Transmission", "fmt": {           "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "rpm" }, "name": "Torque converter speed"},
+    {"id": "COOPSE_TRANS_SHAFT_RPM", "path": "Transmission", "fmt": {"bix": 16, "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "rpm" }, "name": "Transmission output shaft speed"}
+  ]},
+{ "hdr": "6F1", "rax": "618", "eax": "18", "fcm1": true, "dbg": true, "cmd": {"22": "DA2E"}, "freq": 0.25,
+  "signals": [
+    {"id": "COOPSE_GEAR_SHIFT", "path": "Transmission", "name": "Shift gear", "fmt": {"len": 8, "map": {
+          "0":  { "description": "Park",    "value": "PARK" },
+          "1":  { "description": "Reverse", "value": "REVERSE" },
+          "2":  { "description": "Neutral", "value": "NEUTRAL" },
+          "3":  { "description": "Drive",   "value": "DRIVE" },
+          "4":  { "description": "Drive",   "value": "DRIVE" },
+          "5":  { "description": "Drive",   "value": "DRIVE" },
+          "6":  { "description": "Drive",   "value": "DRIVE" },
+          "7":  { "description": "Drive",   "value": "DRIVE" },
+          "8":  { "description": "Drive",   "value": "DRIVE" },
+          "9":  { "description": "Drive",   "value": "DRIVE" },
+          "16": { "description": "Drive",   "value": "DRIVE" }
+        }}
+    },
+    {"id": "COOPSE_GEAR", "path": "Transmission", "name": "Drive mode", "fmt": {"bix": 8, "len": 8, "map": {
+          "3": { "description": "Drive", "value": "DRIVE" },
+          "5": { "description": "Sport", "value": "SPORT" }
+        }}
+    }
+  ]},
+{ "hdr": "6F1", "rax": "618", "eax": "18", "fcm1": true, "dbg": true, "cmd": {"22": "DA37"}, "freq": 30,
+  "signals": [
+    {"id": "COOPSE_TIME_D", "path": "Trips", "fmt": {           "len": 32, "max": 4294967295, "nullmax": 4294967295, "unit": "scalar" }, "name": "Time in drive"},
+    {"id": "COOPSE_TIME_S", "path": "Trips", "fmt": {"bix": 32, "len": 32, "max": 4294967295,                        "unit": "scalar" }, "name": "Time in sport"},
+    {"id": "COOPSE_TIME_M", "path": "Trips", "fmt": {"bix": 64, "len": 32, "max": 4294967295,                        "unit": "scalar" }, "name": "Time in manual"}
+  ]},
+{ "hdr": "6F1", "rax": "619", "eax": "19", "fcm1": true, "dbg": true, "cmd": {"22": "DB32"}, "freq": 0.25,
+  "signals": [
+    {"id": "COOPSE_AXLE_FRONT_ACTUAL_TORQUE",   "path": "Tires", "fmt": {           "len": 16, "max": 8000, "min": -8000, "div": 4, "sign": true, "unit": "newtonMeters" }, "name": "Front axle, actual torque"},
+    {"id": "COOPSE_AXLE_FRONT_SETPOINT_TORQUE", "path": "Tires", "fmt": {"bix": 32, "len": 16, "max": 8000, "min": -8000, "div": 4, "sign": true, "unit": "newtonMeters" }, "name": "Front axle, setpoint torque"}
+  ]},
+{ "hdr": "6F1", "rax": "619", "eax": "19", "fcm1": true, "dbg": true, "cmd": {"22": "DFE7"}, "freq": 1,
+  "signals": [
+    {"id": "COOPSE_VGT_CAL_ANGLE",   "path": "Engine", "fmt": {            "len": 16, "max": 1000,    "mul": 156.25, "div": 10000,                     "unit": "degrees"    }, "name": "Variable geometry turbocharger calibration angle"},
+    {"id": "COOPSE_OIL_CHANGE_DIST", "path": "Fluids", "fmt": {"bix": 304, "len": 32, "max": 1000000,                              "nullmax": 1000000, "unit": "kilometers" }, "name": "Distance since last oil change"}
+  ]},
+{ "hdr": "6F1", "rax": "61A", "eax": "1A", "fcm1": true, "dbg": true, "cmd": {"22": "DE00"}, "freq": 5,
+  "signals": [
+    {"id": "COOPSE_HVBAT_HVPM_SOC",     "path": "Battery", "fmt": {           "len": 16, "max": 100, "div": 10, "unit": "percent" }, "name": "State of charge, power module", "description": "Battery level reading from the high voltage power module Layout and readings from the Cooper."},
+    {"id": "COOPSE_HVBAT_HVPM_MIN_SOC", "path": "Battery", "fmt": {"bix": 16, "len": 8,  "max": 100, "div": 2,  "unit": "percent" }, "name": "Minimum state of charge"},
+    {"id": "COOPSE_HVBAT_CHG_CON",      "path": "Battery", "fmt": {"bix": 24, "len": 8,  "max": 1,              "unit": "noyes"   }, "name": "Is charger connected"},
+    {"id": "COOPSE_HVBAT_CHG_CON_EXT",  "path": "Battery", "fmt": {"bix": 32, "len": 8,  "max": 1,              "unit": "noyes"   }, "name": "Is charging"},
+    {"id": "COOPSE_HVBAT_CHG_RDY",      "path": "Battery", "fmt": {"bix": 40, "len": 8,  "max": 1,              "unit": "noyes"   }, "name": "Ready to drive"}
+  ]},
+{ "hdr": "6F1", "rax": "61A", "eax": "1A", "fcm1": true, "dbg": true, "cmd": {"22": "DE8C"}, "freq": 5,
+  "signals": [
+    {"id": "COOPSE_INV_T_U",      "path": "Engine",       "fmt": {            "len": 16, "max": 511, "min": -511, "mul": 39, "div": 2500, "sign": true, "unit": "celsius" }, "name": "Drive inverter phase u temperature"},
+    {"id": "COOPSE_INV_T_V",      "path": "Engine",       "fmt": {"bix": 16,  "len": 16, "max": 511, "min": -511, "mul": 39, "div": 2500, "sign": true, "unit": "celsius" }, "name": "Drive inverter phase v temperature"},
+    {"id": "COOPSE_INV_T_W",      "path": "Engine",       "fmt": {"bix": 32,  "len": 16, "max": 511, "min": -511, "mul": 39, "div": 2500, "sign": true, "unit": "celsius" }, "name": "Drive inverter phase w temperature"},
+    {"id": "COOPSE_INV_T_GATE",   "path": "Engine",       "fmt": {"bix": 48,  "len": 16, "max": 511, "min": -511, "mul": 39, "div": 2500, "sign": true, "unit": "celsius" }, "name": "Drive inverter gate driver temperature"},
+    {"id": "COOPSE_DCDC_T_BOARD", "path": "Transmission", "fmt": {"bix": 64,  "len": 16, "max": 511, "min": -511, "mul": 39, "div": 2500, "sign": true, "unit": "celsius" }, "name": "DC/DC converter board temperature"},
+    {"id": "COOPSE_OBC_T_BOARD",  "path": "Engine",       "fmt": {"bix": 176, "len": 16, "max": 511, "min": -511, "mul": 39, "div": 2500, "sign": true, "unit": "celsius" }, "name": "On-board charger board temperature"},
+    {"id": "COOPSE_EME_T_MC0",    "path": "Engine",       "fmt": {"bix": 208, "len": 16, "max": 511, "min": -511, "mul": 39, "div": 2500, "sign": true, "unit": "celsius" }, "name": "Drive electronics processor 0 temperature"},
+    {"id": "COOPSE_EME_T_MC2",    "path": "Engine",       "fmt": {"bix": 224, "len": 16, "max": 511, "min": -511, "mul": 39, "div": 2500, "sign": true, "unit": "celsius" }, "name": "Drive electronics processor 2 temperature"}
+  ]},
+{ "hdr": "6F1", "rax": "629", "eax": "29", "fcm1": true, "dbg": true, "cmd": {"22": "DBE5"}, "freq": 0.25,
+  "signals": [
+    {"id": "COOPSE_BRAKE_P", "path": "Control", "fmt": { "len": 16, "max": 3276, "min": -3276, "div": 10, "sign": true, "unit": "bars" }, "name": "Brake pressure"}
+  ]},
+{ "hdr": "6F1", "rax": "629", "eax": "29", "fcm1": true, "dbg": true, "cmd": {"22": "DC98"}, "freq": 15,
+  "signals": [
+    {"id": "COOPSE_TPMS_POS_FL", "path": "Tires", "fmt": {"bix": 32,  "len": 8,  "max": 255,                                                                         "unit": "scalar"  },               "name": "Front left tire sensor position", "description": "0 front left, 1 front right, 2 rear left, 3 rear right Layout and readings from the Cooper."},
+    {"id": "COOPSE_TP_FL",       "path": "Tires", "fmt": {"bix": 40,  "len": 16, "blsb": true, "max": 32.76, "min": -32.76, "div": 1000,               "sign": true,                   "unit": "bars"   },                                         "name": "Front left tire pressure"},
+    {"id": "COOPSE_TT_FL",       "path": "Tires", "fmt": {"bix": 56,  "len": 8,  "max": 127,   "min": -128,                              "sign": true,               "unit": "celsius" },               "name": "Front left tire temperature"},
+    {"id": "COOPSE_TP_SET_FL",   "path": "Tires", "fmt": {"bix": 64,  "len": 16, "blsb": true, "max": 32.76, "min": -32.76, "div": 1000,               "sign": true,                   "unit": "bars"   },                                         "name": "Front left tire pressure, set point"},
+    {"id": "COOPSE_TPMS_BAT_FL", "path": "Tires", "fmt": {"bix": 120, "len": 16, "blsb": true, "max": 65535,                                                                           "unit": "scalar" },                                         "name": "Front left tire sensor battery life, months"}
+  ]},
+{ "hdr": "6F1", "rax": "629", "eax": "29", "fcm1": true, "dbg": true, "cmd": {"22": "DC99"}, "freq": 15,
+  "signals": [
+    {"id": "COOPSE_TPMS_POS_FR", "path": "Tires", "fmt": {"bix": 32,  "len": 8,  "max": 255,                                                                         "unit": "scalar"  },               "name": "Front right tire sensor position", "description": "0 front left, 1 front right, 2 rear left, 3 rear right Layout and readings from the Cooper."},
+    {"id": "COOPSE_TP_FR",       "path": "Tires", "fmt": {"bix": 40,  "len": 16, "blsb": true, "max": 32.76, "min": -32.76, "div": 1000,               "sign": true,                   "unit": "bars"   },                                          "name": "Front right tire pressure"},
+    {"id": "COOPSE_TT_FR",       "path": "Tires", "fmt": {"bix": 56,  "len": 8,  "max": 127,   "min": -128,                              "sign": true,               "unit": "celsius" },               "name": "Front right tire temperature"},
+    {"id": "COOPSE_TP_SET_FR",   "path": "Tires", "fmt": {"bix": 64,  "len": 16, "blsb": true, "max": 32.76, "min": -32.76, "div": 1000,               "sign": true,                   "unit": "bars"   },                                          "name": "Front right tire pressure, set point"},
+    {"id": "COOPSE_TPMS_BAT_FR", "path": "Tires", "fmt": {"bix": 120, "len": 16, "blsb": true, "max": 65535,                                                                           "unit": "scalar" },                                          "name": "Front right tire sensor battery life, months"}
+  ]},
+{ "hdr": "6F1", "rax": "629", "eax": "29", "fcm1": true, "dbg": true, "cmd": {"22": "DC9A"}, "freq": 15,
+  "signals": [
+    {"id": "COOPSE_TPMS_POS_RL", "path": "Tires", "fmt": {"bix": 32,  "len": 8,  "max": 255,                                                                         "unit": "scalar"  },               "name": "Rear left tire sensor position", "description": "0 front left, 1 front right, 2 rear left, 3 rear right Layout and readings from the Cooper."},
+    {"id": "COOPSE_TP_RL",       "path": "Tires", "fmt": {"bix": 40,  "len": 16, "blsb": true, "max": 32.76, "min": -32.76, "div": 1000,               "sign": true,                   "unit": "bars"   },                                        "name": "Rear left tire pressure"},
+    {"id": "COOPSE_TT_RL",       "path": "Tires", "fmt": {"bix": 56,  "len": 8,  "max": 127,   "min": -128,                              "sign": true,               "unit": "celsius" },               "name": "Rear left tire temperature"},
+    {"id": "COOPSE_TP_SET_RL",   "path": "Tires", "fmt": {"bix": 64,  "len": 16, "blsb": true, "max": 32.76, "min": -32.76, "div": 1000,               "sign": true,                   "unit": "bars"   },                                        "name": "Rear left tire pressure, set point"},
+    {"id": "COOPSE_TPMS_BAT_RL", "path": "Tires", "fmt": {"bix": 120, "len": 16, "blsb": true, "max": 65535,                                                                           "unit": "scalar" },                                        "name": "Rear left tire sensor battery life, months"}
+  ]},
+{ "hdr": "6F1", "rax": "629", "eax": "29", "fcm1": true, "dbg": true, "cmd": {"22": "DC9B"}, "freq": 15,
+  "signals": [
+    {"id": "COOPSE_TPMS_POS_RR", "path": "Tires", "fmt": {"bix": 32,  "len": 8,  "max": 255,                                                                         "unit": "scalar"  },               "name": "Rear right tire sensor position", "description": "0 front left, 1 front right, 2 rear left, 3 rear right Layout and readings from the Cooper."},
+    {"id": "COOPSE_TP_RR",       "path": "Tires", "fmt": {"bix": 40,  "len": 16, "blsb": true, "max": 32.76, "min": -32.76, "div": 1000,               "sign": true,                   "unit": "bars"   },                                         "name": "Rear right tire pressure"},
+    {"id": "COOPSE_TT_RR",       "path": "Tires", "fmt": {"bix": 56,  "len": 8,  "max": 127,   "min": -128,                              "sign": true,               "unit": "celsius" },               "name": "Rear right tire temperature"},
+    {"id": "COOPSE_TP_SET_RR",   "path": "Tires", "fmt": {"bix": 64,  "len": 16, "blsb": true, "max": 32.76, "min": -32.76, "div": 1000,               "sign": true,                   "unit": "bars"   },                                         "name": "Rear right tire pressure, set point"},
+    {"id": "COOPSE_TPMS_BAT_RR", "path": "Tires", "fmt": {"bix": 120, "len": 16, "blsb": true, "max": 65535,                                                                           "unit": "scalar" },                                         "name": "Rear right tire sensor battery life, months"}
+  ]},
+{ "hdr": "6F1", "rax": "640", "eax": "40", "fcm1": true, "dbg": true, "cmd": {"22": "1700"}, "freq": 1,
+  "signals": [
+    {"id": "COOPSE_ODO_2", "path": "Trips", "fmt": { "len": 32, "max": 1000000, "unit": "kilometers" }, "name": "Odometer variant"}
+  ]},
+{ "hdr": "6F1", "rax": "640", "eax": "40", "fcm1": true, "dbg": true, "cmd": {"22": "D130"}, "freq": 5,
+  "signals": [
+    {"id": "COOPSE_PARK_BRAKE", "path": "Control", "fmt": { "len": 8, "max": 1, "unit": "offon" }, "name": "Parking brake applied"}
+  ]},
+{ "hdr": "6F1", "rax": "656", "eax": "56", "fcm1": true, "dbg": true, "cmd": {"22": "DCDD"}, "freq": 5,
+  "signals": [
+    {"id": "COOPSE_DOOR_DRIVER",         "path": "Doors",   "fmt": {           "len": 8, "max": 255, "unit": "scalar" }, "name": "Driver door open"},
+    {"id": "COOPSE_DOOR_PASSENGER",      "path": "Doors",   "fmt": {"bix": 8,  "len": 8, "max": 255, "unit": "scalar" }, "name": "Passenger door open"},
+    {"id": "COOPSE_DOOR_DRIVER_REAR",    "path": "Doors",   "fmt": {"bix": 16, "len": 8, "max": 255, "unit": "scalar" }, "name": "Rear driver door open"},
+    {"id": "COOPSE_DOOR_PASSENGER_REAR", "path": "Doors",   "fmt": {"bix": 24, "len": 8, "max": 255, "unit": "scalar" }, "name": "Rear passenger door open"},
+    {"id": "COOPSE_HOOD",                "path": "Doors",   "fmt": {"bix": 32, "len": 8, "max": 255, "unit": "scalar" }, "name": "Hood open"},
+    {"id": "COOPSE_TRUNK",               "path": "Doors",   "fmt": {"bix": 40, "len": 8, "max": 255, "unit": "scalar" }, "name": "Trunk open"},
+    {"id": "COOPSE_REAR_WINDOW",         "path": "Windows", "fmt": {"bix": 48, "len": 8, "max": 255, "unit": "scalar" }, "name": "Rear window open"},
+    {"id": "COOPSE_CENTRAL_LOCK",        "path": "Doors",   "fmt": {"bix": 56, "len": 8, "max": 255, "unit": "scalar" }, "name": "Locked",                   "description": "Overall lock state of the vehicle Layout and readings from the Cooper."}
+  ]},
 { "hdr": "6F1", "rax": "660", "eax": "60", "fcm1": true, "dbg": true, "cmd": {"22": "420C"}, "freq": 5,
   "signals": [
     {"id": "COOPSE_RANGE_ECO",  "path": "Trips", "fmt": {           "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Estimated range remaining in economy mode", "suggestedMetric": "electricRange"},
@@ -32,6 +278,32 @@
   "signals": [
     {"id": "COOPSE_ODO1", "path": "Trips", "fmt": {           "len": 32, "max": 4294967295, "unit": "kilometers" }, "name": "Odometer #1", "suggestedMetric": "odometer"},
     {"id": "COOPSE_ODO2", "path": "Trips", "fmt": {"bix": 32, "len": 32, "max": 4294967295, "unit": "kilometers" }, "name": "Odometer #2", "suggestedMetric": "odometer"}
+  ]},
+{ "hdr": "6F1", "rax": "660", "eax": "60", "fcm1": true, "dbg": true, "cmd": {"22": "D111"}, "freq": 5,
+  "signals": [
+    {"id": "COOPSE_RANGE_E_CUR", "path": "Trips", "fmt": {           "len": 16, "max": 6553.5, "div": 10,                 "nullmax": 6553.5, "unit": "kilometers"    }, "name": "Current electric range",       "description": "Current estimated electric range Layout and readings from the Cooper."},
+    {"id": "COOPSE_RANGE_E_MAX", "path": "Trips", "fmt": {"bix": 16, "len": 16, "max": 6553.5, "div": 10,                 "nullmax": 6553.5, "unit": "kilometers"    }, "name": "Maximum electric range"},
+    {"id": "COOPSE_RANGE_F_CUR", "path": "Trips", "fmt": {"bix": 32, "len": 16, "max": 6553.5, "div": 10,                 "nullmax": 6553,   "unit": "kilometers"    }, "name": "Current fuel range",           "description": "Requires range extender. Layout and readings from the Cooper."},
+    {"id": "COOPSE_RANGE_F_MAX", "path": "Trips", "fmt": {"bix": 48, "len": 16, "max": 6553.5, "div": 10,   "nullmin": 0, "nullmax": 6553,   "unit": "kilometers"    }, "name": "Maximum fuel range",           "description": "Requires range extender. Layout and readings from the Cooper."},
+    {"id": "COOPSE_RANGE_E_USE", "path": "Trips", "fmt": {"bix": 64, "len": 16, "max": 65.535, "div": 1000, "nullmin": 0, "nullmax": 65,     "unit": "kilowattHours" }, "name": "Electric consumption / 100km"},
+    {"id": "COOPSE_AUX_PWR",     "path": "Trips", "fmt": {"bix": 80, "len": 16, "max": 655.35, "div": 100,                "nullmax": 655,    "unit": "kilowatts"     }, "name": "Auxiliary power consumption"}
+  ]},
+{ "hdr": "6F1", "rax": "660", "eax": "60", "fcm1": true, "dbg": true, "cmd": {"22": "D112"}, "freq": 5,
+  "signals": [
+    {"id": "COOPSE_AAT", "path": "Climate", "fmt": { "len": 8, "max": 87.5, "min": -40, "div": 2, "add": -40, "unit": "celsius" }, "name": "Ambient air temperature"}
+  ]},
+{ "hdr": "6F1", "rax": "663", "eax": "63", "fcm1": true, "dbg": true, "cmd": {"22": "D031"}, "freq": 1,
+  "signals": [
+    {"id": "COOPSE_GEAR_63", "path": "Transmission", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Current gear"}
+  ]},
+{ "hdr": "6F1", "rax": "678", "eax": "78", "fcm1": true, "dbg": true, "cmd": {"22": "D8C5"}, "freq": 10,
+  "signals": [
+    {"id": "COOPSE_COMP_STATE", "path": "Climate", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "A/C compressor operating state"}
+  ]},
+{ "hdr": "6F1", "rax": "678", "eax": "78", "fcm1": true, "dbg": true, "cmd": {"22": "D91A"}, "freq": 10,
+  "signals": [
+    {"id": "COOPSE_AIR_DIST_L", "path": "Climate", "fmt": {          "len": 8, "max": 255, "unit": "scalar" }, "name": "Front air distribution, left"},
+    {"id": "COOPSE_AIR_DIST_R", "path": "Climate", "fmt": {"bix": 8, "len": 8, "max": 255, "unit": "scalar" }, "name": "Front air distribution, right"}
   ]}
 ]
 }
